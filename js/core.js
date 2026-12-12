@@ -1,4 +1,4 @@
-/* Pedu Games — central: sala, conexão, menu, placar e o laço dos jogos.
+/* Pair Games — central: sala, conexão, menu, placar e o laço dos jogos.
    Protocolo: quem cria a sala (host) manda o estado; quem entra (guest) manda entrada e ações.
    Tudo é estado absoluto + janelas de eventos numerados, então funciona tanto por WebRTC (PeerJS)
    quanto pela presença da sala do Claude. */
@@ -614,7 +614,7 @@ function boot() {
   $('#bAgain').onclick = () => { if (role === 'guest') { pushAct(-1, '_again', 0); $('#rsWait').textContent = 'Começando…'; } else startGame(hub.gid); };
   $('#bMenu').onclick = () => { toMenu(); uiKey = ''; };
   $('#bCopy').onclick = () => {
-    let txt = 'Bora jogar no Pedu Games? Entra na sala com o código ' + code;
+    let txt = 'Bora jogar no Pair Games? Entra na sala com o código ' + code;
     if (/^https?:$/.test(location.protocol) && !window.claude) txt += ': ' + location.origin + location.pathname + '#' + code;
     try { navigator.clipboard.writeText(txt).then(() => toast('Convite copiado!'), () => toast('Código: ' + code)); } catch (e) { toast('Código: ' + code); }
   };

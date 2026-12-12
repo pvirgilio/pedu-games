@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Pedu Games</title>
 <meta name="claude:search" content="Pedu Games is an online game hub for two players on separate devices: one creates a room, the other joins with a four-letter code, and both pick games from a colorful menu. It holds seventeen games: a co-op thread arena, air hockey, snakes, naval battle, a matching quiz, draw-and-guess, kart racing, tank duels, pool, a rooftop crown platformer, mini golf, ultimate tic-tac-toe, four in a row, dots and boxes, memory, a reflex duel and a bomb maze. Deep blue look with rounded type, a running scoreboard per game, and touch controls on phones.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#061430">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pedu Games">
+<meta property="og:description" content="Jogos online pra jogar a dois, cada um na sua casa. Crie uma sala, mande o código e escolham o jogo.">
+<meta property="og:image" content="https://pvirgilio.github.io/pedu-games/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://pvirgilio.github.io/pedu-games/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
@@ -17,6 +30,7 @@
 <section id="home" class="scr on">
   <div class="hw">
     <div class="ht-box">
+      <div class="hduo" data-duo></div>
       <h1 class="ht">Pedu <span>Games</span></h1>
       <p class="hs"><b id="nGames">17</b> jogos online pra jogar a dois, cada um na sua casa. Uma sala, um código e bora.</p>
     </div>
@@ -47,7 +61,7 @@
 <section id="menu" class="scr">
   <div class="menu">
     <div class="mh">
-      <h1 class="logo">Pedu <span>Games</span></h1>
+      <h1 class="logo"><span class="ldo" data-duo></span>Pedu <span>Games</span></h1>
       <div id="roomBox" class="room">
         <span id="roomLbl">Sala</span> <b id="roomCode">····</b>
         <button id="bCopy" class="sm">Copiar convite</button>
@@ -57,11 +71,13 @@
     
     <div id="cards"></div>
     <div class="mf"><button id="bLeave" class="ghost">Sair da sala</button></div>
+    <p class="mlink"><a href="marca/" target="_blank" rel="noopener">Guia da marca</a></p>
   </div>
 </section>
 
 <section id="result" class="scr">
   <div class="card center">
+    <div id="rsDuo" class="cduo"></div>
     <h2 id="rsT">Fim de jogo</h2>
     <p id="rsSub" class="sub" style="margin:0"></p>
     <div id="rsBig" class="big"></div>
@@ -75,6 +91,7 @@
 
 <section id="dc" class="scr">
   <div class="card center">
+    <div id="dcDuo" class="cduo"></div>
     <h2 id="dcT">Conexão perdida</h2>
     <p id="dcM" class="sub"></p>
     <button id="bDc" class="ghost">Sair da sala</button>

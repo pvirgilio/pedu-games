@@ -96,6 +96,19 @@ function toggleMute() { muted = !muted; store.set('mute', muted); if (master) ma
 let toastT = 0;
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2300); }
 
+/* mascote da marca: a Dupla. humor: '' (normal), 'feliz', 'triste', 'procura'. cores opcionais [esq, dir] */
+const DUO_L = 'M159.3 80.42A74 74 0 1 0 132.66 192.89A66 66 0 0 1 159.3 80.42Z', DUO_R = 'M121 144a56 56 0 1 0 112 0a56 56 0 1 0 -112 0z';
+function duoSVG(mood = '', cols = null) {
+  const cl = cols ? cols[0] : '#5cc8ff', cr = cols ? cols[1] : '#ff6b81', N = '#061430';
+  const eyesL = [[71, 116], [103, 116]], eyesR = [[167, 134], [195, 134]];
+  const eye = (x, y, rx, ry, px) => mood === 'feliz'
+    ? `<path d="M${x - rx} ${y + 3}q${rx} -${ry * 1.1} ${rx * 2} 0" fill="none" stroke="${N}" stroke-width="5" stroke-linecap="round"/>`
+    : `<g class="ey"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff"/><circle class="pu" cx="${x + px}" cy="${y + (mood === 'triste' ? 6 : 2)}" r="${rx * 0.55}" fill="${N}"/></g>`;
+  const blush = mood === 'feliz' ? `<ellipse cx="60" cy="140" rx="8" ry="5" fill="#ff5a8a" opacity=".45"/><ellipse cx="205" cy="156" rx="7" ry="4.5" fill="#ff5a8a" opacity=".5"/>` : '';
+  return `<svg class="duo ${mood}" viewBox="0 0 256 256" aria-hidden="true">
+    <g class="bl"><path fill="${cl}" d="${DUO_L}"/>${eyesL.map(([x, y]) => eye(x, y, 11, 14, 6)).join('')}</g>
+    <g class="br"><path fill="${cr}" d="${DUO_R}"/>${eyesR.map(([x, y]) => eye(x, y, 9, 12, -5)).join('')}</g>${blush}</svg>`;
+}
 /* ---------- estado da central ---------- */
 let role = null, me = 0, code = '', joinT = 0, gotState = false, lastStateT = 0, lastInT = 0, AT = 0;
 const players = [{ name: '', col: COLS[0] }, { name: '', col: COLS[1] }];
@@ -361,7 +374,7 @@ setInterval(() => {
 
 /* ---------- telas ---------- */
 function show(id) { for (const s of document.querySelectorAll('.scr')) s.classList.toggle('on', s.id === id); }
-function showDC(t, m, btn) { $('#dcT').textContent = t; $('#dcM').textContent = m; $('#bDc').textContent = btn || 'Sair da sala'; show('dc'); }
+function showDC(t, m, btn) { $('#dcDuo').innerHTML = duoSVG(t.startsWith('Entrando') || t.startsWith('Conexão') ? 'procura' : ''); $('#dcT').textContent = t; $('#dcM').textContent = m; $('#bDc').textContent = btn || 'Sair da sala'; show('dc'); }
 function homeMsg(m) { $('#homeMsg').textContent = m; }
 let uiKey = '', resGs = -1;
 function checkUI() {
@@ -388,6 +401,8 @@ function fillResult() {
   if (r.winner === -1) title = 'Empate!';
   else if (r.winner === 0 || r.winner === 1) title = role === 'solo' ? (r.winner === 0 ? 'Você venceu!' : 'O bot venceu') : r.winner === me ? 'Você venceu!' : players[r.winner].name + ' venceu!';
   $('#rsT').textContent = title;
+  const mood = def.coop || r.winner === -1 || r.winner === me || (role === 'solo' && r.winner === 0) ? 'feliz' : 'triste';
+  $('#rsDuo').innerHTML = duoSVG(mood, [players[0].col, players[1].col]);
   $('#rsSub').textContent = r.sub || '';
   $('#rsBig').textContent = r.big != null ? String(r.big) : '';
   $('#rsUnit').textContent = r.unit || '';
@@ -493,11 +508,13 @@ function resize() {
   sc = Math.min(vw / W, vh / H); ox = (vw - W * sc) / 2; oy = (vh - H * sc) / 2;
 }
 addEventListener('resize', resize);
+const PAT = new Image(); PAT.src = 'img/padrao.svg';
 const STARS = Array.from({ length: 140 }, () => ({ x: Math.random(), y: Math.random(), s: Math.random() < 0.15 ? 3 : 2, sp: U.rnd(0.5, 2), ph: U.rnd(0, 6) }));
 function drawAmbient() {
   const c = ctx, vw = innerWidth, vh = innerHeight;
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
   const g = c.createRadialGradient(vw * 0.5, -vh * 0.2, 0, vw * 0.5, -vh * 0.2, Math.max(vw, vh) * 1.1); g.addColorStop(0, '#12408a'); g.addColorStop(0.55, '#0a2150'); g.addColorStop(1, '#061430'); c.fillStyle = g; c.fillRect(0, 0, vw, vh);
+  if (PAT.complete && PAT.naturalWidth) { if (!PAT.p) PAT.p = c.createPattern(PAT, 'repeat'); c.globalAlpha = 0.09; c.fillStyle = PAT.p; c.fillRect(0, 0, vw, vh); c.globalAlpha = 1; }
   for (const s of STARS) { c.globalAlpha = 0.25 + 0.6 * Math.abs(Math.sin(AT * s.sp + s.ph)); c.fillStyle = '#dbeaff'; c.fillRect(s.x * vw, s.y * vh, s.s, s.s); }
   c.globalAlpha = 1;
 }
@@ -576,6 +593,7 @@ function boot() {
     b.onclick = () => { prof.col = c; store.set('col', c); for (const x of sw.children) x.setAttribute('aria-pressed', String(x === b)); $('#avatar').style.setProperty('--av', c); };
     sw.append(b);
   });
+  for (const el of document.querySelectorAll('[data-duo]')) el.innerHTML = duoSVG();
   $('#nm').value = prof.name;
   $('#avatar').style.setProperty('--av', prof.col);
   $('#nGames').textContent = games.length;

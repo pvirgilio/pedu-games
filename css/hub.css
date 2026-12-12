@@ -165,3 +165,29 @@ button.sm{min-height:44px;padding:8px 14px;font-size:15px}
   #avatar{width:68px;height:68px}
 }
 @media (prefers-reduced-motion:reduce){.ti,#avatar .bob{animation:none}}
+
+/* marca: a Dupla */
+.duo{display:block;width:100%;height:100%;overflow:visible}
+.duo .bl,.duo .br{transform-box:fill-box;transform-origin:50% 100%;animation:dbob 2.6s ease-in-out infinite}
+.duo .br{animation-delay:-1.3s}
+.duo .ey{transform-box:fill-box;transform-origin:center;animation:dblink 5.2s infinite}
+.duo .br .ey{animation-delay:-2.1s}
+.duo .pu{animation:dlook 7s ease-in-out infinite}
+.duo.procura .pu{animation:dsearch 2.4s ease-in-out infinite}
+.duo.feliz .bl,.duo.feliz .br{animation:dhop .9s ease-in-out infinite}
+.duo.feliz .br{animation-delay:-.45s}
+.duo.triste .bl,.duo.triste .br{animation:dsad 3.4s ease-in-out infinite}
+@keyframes dbob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-4px) scale(.985,1.015)}}
+@keyframes dhop{0%,100%{transform:translateY(0) scale(1.03,.97)}45%{transform:translateY(-14px) scale(.97,1.04)}}
+@keyframes dsad{0%,100%{transform:translateY(2px) scale(1.02,.98)}50%{transform:translateY(4px) scale(1.03,.97)}}
+@keyframes dblink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.08)}}
+@keyframes dlook{0%,55%,100%{transform:translate(0,0)}62%,85%{transform:translate(-4px,-1px)}}
+@keyframes dsearch{0%,100%{transform:translate(-4px,0)}50%{transform:translate(4px,-1px)}}
+.hduo{width:clamp(110px,13vw,170px);aspect-ratio:1;margin:0 0 6px -10px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.4))}
+.logo{display:flex;align-items:center;gap:10px}
+.ldo{width:58px;height:58px;flex:none;display:inline-block}
+.cduo{width:120px;height:120px;margin:-8px auto 2px}
+@media (max-width:900px){.hduo{margin:0 auto 4px;width:110px}}
+@media (prefers-reduced-motion:reduce){.duo *{animation:none!important}}
+
+.mlink{text-align:center;margin:14px 0 0}.mlink a{color:var(--mut);font-size:14px}

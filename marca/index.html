@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guia da marca · Pedu Games</title>
+<meta name="description" content="Guia de identidade visual da Pedu Games: logo, mascote, cores, tipografia e regras de uso.">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#061430;--card:#0c2046;--ink:#f2f7ff;--mut:#b9cbe8;--sky:#5cc8ff;--blue:#3d8bff;--coral:#ff6b81;--sun:#ffc94a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Fredoka,system-ui,sans-serif}
+a{color:var(--sky)}
+.w{width:min(1120px,100%);margin:0 auto;padding:0 20px}
+header{background:radial-gradient(circle at 25% -20%,#1d4fa3,#0a2150 55%,var(--bg));padding:56px 0 64px;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background:url(../img/padrao.svg);opacity:.12}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:48px;align-items:center}
+.hero .big{aspect-ratio:1;filter:drop-shadow(0 20px 30px rgba(0,0,0,.45))}
+h1{font-size:clamp(44px,6vw,76px);line-height:1;margin:0 0 14px} h1 span{color:var(--sky)}
+.lead{font-size:21px;color:var(--mut);max-width:34em;margin:0}
+.back{display:inline-block;margin-bottom:24px;text-decoration:none;font-weight:600}
+section{padding:56px 0 8px}
+h2{font-size:34px;line-height:1.1;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 24px;max-width:46em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
+.v{border-radius:22px;overflow:hidden;border:2px solid rgba(92,200,255,.15);background:var(--card)}
+.v .art{aspect-ratio:4/3;display:grid;place-items:center;padding:24px}
+.v .art img,.v .art svg{width:62%;height:auto;max-height:100%}
+.v .cap{padding:12px 16px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15px}
+.v .cap b{display:block;font-size:17px} .v .cap span{color:var(--mut)}
+.dl{flex:none;background:var(--blue);color:#fff;text-decoration:none;padding:7px 14px;border-radius:999px;font-weight:600;font-size:14px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:14px}
+.c{border-radius:20px;overflow:hidden;background:var(--card);border:2px solid rgba(255,255,255,.08)}
+.c .chip{height:110px} .c div:last-child{padding:12px 14px;font-size:15px} .c b{display:block;font-size:17px}
+.c code{font:600 14px ui-monospace,monospace;color:var(--mut)}
+.moods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:16px}
+.mood{background:var(--card);border-radius:22px;padding:20px;text-align:center} .mood .m{width:150px;height:150px;margin:0 auto 8px}
+.type{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.t{background:var(--card);border-radius:22px;padding:24px}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.r{background:var(--card);border-radius:22px;padding:20px} .r h3{margin:0 0 8px;font-size:20px}
+.ok{color:#7bd389} .no{color:#ff8a8a}
+.r ul{margin:0;padding-left:20px;color:var(--mut)} .r li{margin:4px 0}
+.clear{display:grid;place-items:center;background:var(--card);border-radius:22px;padding:30px}
+.clear .box{position:relative;padding:44px;border:2px dashed rgba(92,200,255,.5);border-radius:12px}
+.clear .box img{width:180px;display:block;outline:1px solid rgba(255,255,255,.15)}
+.og img{width:100%;border-radius:20px;display:block;border:2px solid rgba(92,200,255,.2)}
+footer{padding:56px 0 70px;color:var(--mut)}
+.lock{display:flex;align-items:center;gap:18px;font-weight:700;font-size:56px;line-height:1} .lock span{color:var(--sky)} .lock .m{width:90px;height:90px}
+.v .art .lock .m svg{width:100%;max-height:none}
+.lock.st{flex-direction:column;gap:8px;font-size:46px;text-align:center}
+@media(max-width:760px){.hero,.type{grid-template-columns:minmax(0,1fr)} .hero .big{width:200px} .lock{font-size:40px} .lock .m{width:64px;height:64px}}
+/* marca: a Dupla */
+.duo{display:block;width:100%;height:100%;overflow:visible}
+.duo .bl,.duo .br{transform-box:fill-box;transform-origin:50% 100%;animation:dbob 2.6s ease-in-out infinite}
+.duo .br{animation-delay:-1.3s}
+.duo .ey{transform-box:fill-box;transform-origin:center;animation:dblink 5.2s infinite}
+.duo .br .ey{animation-delay:-2.1s}
+.duo .pu{animation:dlook 7s ease-in-out infinite}
+.duo.procura .pu{animation:dsearch 2.4s ease-in-out infinite}
+.duo.feliz .bl,.duo.feliz .br{animation:dhop .9s ease-in-out infinite}
+.duo.feliz .br{animation-delay:-.45s}
+.duo.triste .bl,.duo.triste .br{animation:dsad 3.4s ease-in-out infinite}
+@keyframes dbob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-4px) scale(.985,1.015)}}
+@keyframes dhop{0%,100%{transform:translateY(0) scale(1.03,.97)}45%{transform:translateY(-14px) scale(.97,1.04)}}
+@keyframes dsad{0%,100%{transform:translateY(2px) scale(1.02,.98)}50%{transform:translateY(4px) scale(1.03,.97)}}
+@keyframes dblink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.08)}}
+@keyframes dlook{0%,55%,100%{transform:translate(0,0)}62%,85%{transform:translate(-4px,-1px)}}
+@keyframes dsearch{0%,100%{transform:translate(-4px,0)}50%{transform:translate(4px,-1px)}}
+
+</style>
+</head>
+<body>
+<header><div class="w">
+  <a class="back" href="../">← Voltar pra central</a>
+  <div class="hero">
+    <div class="big" data-m=""></div>
+    <div><h1>A marca <span>Pedu Games</span></h1>
+    <p class="lead">O símbolo é a <b>Dupla</b>: duas bolinhas-personagem lado a lado, uma olhando pra outra. É a ideia da central inteira: dois jogadores, cada um na sua casa, juntos no mesmo jogo.</p></div>
+  </div>
+</div></header>
+
+<main class="w">
+<section>
+  <h2>Assinaturas</h2>
+  <p class="sub">O símbolo sozinho, ou junto do nome. O nome é escrito em Fredoka Bold, com "Games" em azul-céu.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))">
+    <div class="v"><div class="art" style="aspect-ratio:16/7"><div class="lock"><div class="m" data-m=""></div><div>Pedu <span>Games</span></div></div></div><div class="cap"><div><b>Horizontal</b><span>Uso principal: topo do site, cabeçalhos</span></div></div></div>
+    <div class="v"><div class="art" style="aspect-ratio:16/7"><div class="lock st"><div class="m" data-m=""></div><div>Pedu <span>Games</span></div></div></div><div class="cap"><div><b>Empilhada</b><span>Espaços quadrados, telas de carregamento</span></div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Versões do símbolo</h2>
+  <p class="sub">Clique em baixar pra pegar o arquivo SVG (vetor, não perde qualidade em nenhum tamanho).</p>
+  <div class="grid" id="vers"></div>
+</section>
+
+<section>
+  <h2>Cores</h2>
+  <p class="sub">O azul-noite é o fundo de tudo. O azul-céu e o coral são as duas bolinhas, ou seja, os dois jogadores. O amarelo-sol é o destaque de pontos e recordes.</p>
+  <div class="sw" id="cols"></div>
+</section>
+
+<section>
+  <h2>A Dupla tem humor</h2>
+  <p class="sub">A mascote reage ao que acontece no site: pisca, balança, comemora quando vocês ganham e fica tristinha quando perdem. No resultado, ela aparece nas cores dos dois jogadores.</p>
+  <div class="moods" id="moods"></div>
+</section>
+
+<section>
+  <h2>Tipografia</h2>
+  <p class="sub">Uma família só: <b>Fredoka</b> (Google Fonts, licença livre). Redonda e amigável, combina com as bolinhas.</p>
+  <div class="type">
+    <div class="t"><div style="font-size:64px;font-weight:700;line-height:1">Aa Bb Cc</div><div style="font-size:22px;color:var(--mut);margin-top:10px">Fredoka Bold · títulos e nome</div><div style="font-size:30px;font-weight:600;margin-top:18px">Criar sala · Jogar de novo</div><div style="color:var(--mut)">Fredoka SemiBold · botões e rótulos</div></div>
+    <div class="t"><div style="font-size:20px">Um jogo pra dois, cada um na sua casa. Crie uma sala, mande o código e escolham o jogo.</div><div style="color:var(--mut);margin-top:10px">Fredoka Regular · textos</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Como usar</h2>
+  <div class="rules">
+    <div class="clear"><div class="box"><img src="pedu-simbolo.svg" alt="Símbolo com área de proteção"></div><p class="sub" style="margin:14px 0 0;text-align:center">Área de proteção: deixe em volta um espaço do tamanho da bolinha coral (no mínimo metade dela).</p></div>
+    <div class="r"><h3 class="ok">Pode</h3><ul><li>Usar sobre o azul-noite (o ideal) ou sobre fundo claro com a versão pra fundo claro</li><li>Usar a versão branca ou preta quando só der pra uma cor</li><li>Abaixo de 32 px, usar a versão pequena (olhos maiores e espaço maior entre as bolinhas)</li><li>Trocar as cores das bolinhas pelas cores dos jogadores só dentro dos jogos e do resultado</li></ul></div>
+    <div class="r"><h3 class="no">Não pode</h3><ul><li>Esticar, girar ou inclinar o símbolo</li><li>Trocar a ordem das bolinhas ou juntar as duas (o espaço entre elas é parte da marca)</li><li>Pôr sombra, contorno ou degradê nas bolinhas</li><li>Usar sobre foto ou fundo agitado sem uma placa azul atrás</li><li>Escrever o nome em outra fonte</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>Elementos de apoio</h2>
+  <p class="sub">O padrão de fundo usa a Dupla em miniatura, mais cruzinhos e pontos. A imagem de compartilhamento aparece quando o link é mandado no WhatsApp e nas redes.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))">
+    <div class="v"><div class="art" style="background:#0a2150 url(pedu-padrao.svg);aspect-ratio:16/9"></div><div class="cap"><div><b>Padrão</b><span>Fundo das telas, em baixa opacidade</span></div><a class="dl" href="pedu-padrao.svg" download>Baixar</a></div></div>
+    <div class="v og"><img src="../img/og.png" alt="Imagem de compartilhamento da Pedu Games"><div class="cap"><div><b>Imagem de compartilhamento</b><span>1200 × 630</span></div><a class="dl" href="../img/og.png" download>Baixar</a></div></div>
+  </div>
+</section>
+</main>
+<footer class="w">Pedu Games · guia da marca. Símbolo e mascote desenhados pra central; fonte Fredoka (SIL Open Font License).</footer>
+
+<script>
+{
+const DUO_L = 'M159.3 80.42A74 74 0 1 0 132.66 192.89A66 66 0 0 1 159.3 80.42Z', DUO_R = 'M121 144a56 56 0 1 0 112 0a56 56 0 1 0 -112 0z';
+function duoSVG(mood = '', cols = null) {
+  const cl = cols ? cols[0] : '#5cc8ff', cr = cols ? cols[1] : '#ff6b81', N = '#061430';
+  const eyesL = [[71, 116], [103, 116]], eyesR = [[167, 134], [195, 134]];
+  const eye = (x, y, rx, ry, px) => mood === 'feliz'
+    ? `<path d="M${x - rx} ${y + 3}q${rx} -${ry * 1.1} ${rx * 2} 0" fill="none" stroke="${N}" stroke-width="5" stroke-linecap="round"/>`
+    : `<g class="ey"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff"/><circle class="pu" cx="${x + px}" cy="${y + (mood === 'triste' ? 6 : 2)}" r="${rx * 0.55}" fill="${N}"/></g>`;
+  const blush = mood === 'feliz' ? `<ellipse cx="60" cy="140" rx="8" ry="5" fill="#ff5a8a" opacity=".45"/><ellipse cx="205" cy="156" rx="7" ry="4.5" fill="#ff5a8a" opacity=".5"/>` : '';
+  return `<svg class="duo ${mood}" viewBox="0 0 256 256" aria-hidden="true">
+    <g class="bl"><path fill="${cl}" d="${DUO_L}"/>${eyesL.map(([x, y]) => eye(x, y, 11, 14, 6)).join('')}</g>
+    <g class="br"><path fill="${cr}" d="${DUO_R}"/>${eyesR.map(([x, y]) => eye(x, y, 9, 12, -5)).join('')}</g>${blush}</svg>`;
+}
+
+for (const el of document.querySelectorAll('[data-m]')) el.innerHTML = duoSVG(el.dataset.m);
+const V = [
+  ['pedu-simbolo.svg', 'Colorido', 'Fundo escuro (principal)', '#061430'],
+  ['pedu-simbolo-fundo-claro.svg', 'Fundo claro', 'Azul mais forte pra contrastar', '#f2f7ff'],
+  ['pedu-simbolo-pequeno.svg', 'Versão pequena', 'Favicon e até 32 px', '#061430'],
+  ['pedu-app-icone.svg', 'Ícone de app', 'Celular e atalhos', '#0a2150'],
+  ['pedu-simbolo-branco.svg', 'Branco', 'Uma cor, fundos escuros', '#3d8bff'],
+  ['pedu-simbolo-preto.svg', 'Preto', 'Uma cor, impressão', '#ffffff'],
+];
+document.getElementById('vers').innerHTML = V.map(([f, n, d, bg]) => `<div class="v"><div class="art" style="background:${bg}"><img src="${f}" alt="${n}"></div><div class="cap"><div><b>${n}</b><span>${d}</span></div><a class="dl" href="${f}" download>Baixar</a></div></div>`).join('');
+const C = [['Azul-noite', '#061430', 'Fundo'], ['Azul-profundo', '#0C2046', 'Cartões e painéis'], ['Azul-marca', '#3D8BFF', 'Botões principais'], ['Azul-céu', '#5CC8FF', 'Bolinha 1 · destaques'], ['Coral', '#FF6B81', 'Bolinha 2'], ['Amarelo-sol', '#FFC94A', 'Pontos e recordes'], ['Branco-gelo', '#F2F7FF', 'Texto']];
+document.getElementById('cols').innerHTML = C.map(([n, h, u]) => `<div class="c"><div class="chip" style="background:${h}"></div><div><b>${n}</b><code>${h}</code><br>${u}</div></div>`).join('');
+const M = [['', 'Normal', 'Pisca e olha pro parceiro'], ['feliz', 'Feliz', 'Vitória e jogos cooperativos'], ['triste', 'Tristinha', 'Quando perde'], ['procura', 'Procurando', 'Conectando na sala']];
+document.getElementById('moods').innerHTML = M.map(([m, n, d]) => `<div class="mood"><div class="m">${duoSVG(m)}</div><b>${n}</b><div style="color:var(--mut);font-size:15px">${d}</div></div>`).join('');
+}
+</script>
+</body>
+</html>

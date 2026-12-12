@@ -6,7 +6,7 @@ const W = 1200, H = 700, L = 40, RT = 1160, T = 40, B = 660, GY0 = H / 2 - 115, 
 const PR = 24, MR = 40, WIN = 7, MAXV = 1500;
 
 PG.register({
-  id: 'disco', name: 'Disco Maluco', tag: 'Disputa · reflexo', color: '#4fd1c5', solo: true, landscape: true,
+  id: 'disco', cat: 'esporte', name: 'Disco Maluco', tag: 'Disputa · reflexo', color: '#4fd1c5', solo: true, landscape: true,
   desc: 'Hóquei de mesa: rebata o disco e faça gol no outro. Quem chegar a 7 primeiro leva.',
   icon: '<svg viewBox="0 0 64 64"><rect x="6" y="12" width="52" height="40" rx="8" fill="#e8fbf8" stroke="#1b0a16" stroke-width="3"/><line x1="32" y1="12" x2="32" y2="52" stroke="#1b0a16" stroke-width="2" stroke-dasharray="3 3"/><circle cx="20" cy="32" r="9" fill="#ff6b81" stroke="#1b0a16" stroke-width="3"/><circle cx="40" cy="27" r="6" fill="#1b0a16"/><path d="M47 22l6-4M48 28h7" stroke="#1b0a16" stroke-width="3" stroke-linecap="round"/></svg>',
   create(api) {

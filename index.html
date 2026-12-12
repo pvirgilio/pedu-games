@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Pedu Games</title>
-<meta name="claude:search" content="Pedu Games is an online game hub for two players on separate devices: one creates a room, the other joins with a four-letter code, and both pick games from a colorful menu. It holds six games: a co-op thread arena, air hockey, a snake duel, naval battle, a matching quiz and a draw-and-guess. Night-sky look with rounded type, a running scoreboard per game, and touch controls on phones.">
+<meta name="claude:search" content="Pedu Games is an online game hub for two players on separate devices: one creates a room, the other joins with a four-letter code, and both pick games from a colorful menu. It holds sixteen games: a co-op thread arena, air hockey, snakes, naval battle, a matching quiz, draw-and-guess, kart racing, tank duels, pool, a rooftop crown platformer, mini golf, ultimate tic-tac-toe, four in a row, dots and boxes, memory and a reflex duel. Deep blue look with rounded type, a running scoreboard per game, and touch controls on phones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
 <section id="home" class="scr on">
   <div class="card">
     <h1>Pedu <span>Games</span></h1>
-    <p class="sub">Seis jogos pra jogar a dois, cada um na sua casa.</p>
+    <p class="sub">Dezesseis jogos pra jogar a dois, cada um na sua casa.</p>
     <label>Seu nome <input id="nm" maxlength="14" autocomplete="off" placeholder="Como te chamam?"></label>
     <div class="lbl">Sua cor</div>
     <div id="sw" class="sw"></div>
@@ -39,8 +39,8 @@
         <span id="roomSt" class="st"><i></i><span></span></span>
       </div>
     </div>
-    <p class="mt">Escolha um jogo</p>
-    <div id="cards" class="grid"></div>
+    
+    <div id="cards"></div>
     <div class="mf"><button id="bLeave" class="ghost">Sair da sala</button></div>
   </div>
 </section>
@@ -68,7 +68,7 @@
 
 <div id="corner">
   <button id="bMute" aria-label="Som"></button>
-  <button id="bExit" aria-label="Voltar pra central" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#fff3f5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg></button>
+  <button id="bExit" aria-label="Voltar pra central" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#f2f7ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg></button>
 </div>
 <div id="toast" role="status"></div>
 <div id="rot">Vire o celular de lado pra ver melhor</div>
@@ -80,6 +80,16 @@
 <script src="js/games/naval.js"></script>
 <script src="js/games/sintonia.js"></script>
 <script src="js/games/desenho.js"></script>
+<script src="js/games/corrida.js"></script>
+<script src="js/games/tanques.js"></script>
+<script src="js/games/sinuca.js"></script>
+<script src="js/games/coroa.js"></script>
+<script src="js/games/golfe.js"></script>
+<script src="js/games/velha.js"></script>
+<script src="js/games/quatro.js"></script>
+<script src="js/games/pontinhos.js"></script>
+<script src="js/games/memoria.js"></script>
+<script src="js/games/reflexo.js"></script>
 <script>PG.boot();</script>
 </body>
 </html>

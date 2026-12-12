@@ -52,7 +52,7 @@ const qOf = code => code[0] === 'w' ? { who: true, text: 'Quem é mais provável
 const BUBS = Array.from({ length: 26 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: rnd(10, 46), sp: rnd(8, 26), ph: rnd(0, 6) }));
 
 PG.register({
-  id: 'sintonia', name: 'Sintonia', tag: 'Festa · perguntas', color: '#f78fb3', coop: true,
+  id: 'sintonia', cat: 'festa', name: 'Sintonia', tag: 'Festa · perguntas', color: '#f78fb3', coop: true,
   desc: 'A mesma pergunta pros dois, resposta em segredo. Quantas vezes vocês vão pensar igual?',
   icon: '<svg viewBox="0 0 64 64"><circle cx="25" cy="32" r="16" fill="#fff" stroke="#1b0a16" stroke-width="3"/><circle cx="39" cy="32" r="16" fill="#ffc94a" fill-opacity=".85" stroke="#1b0a16" stroke-width="3"/><path d="M26 32l5 5 8-10" fill="none" stroke="#1b0a16" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   create(api) {

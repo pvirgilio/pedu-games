@@ -26,7 +26,7 @@ const U = {
     c.bezierCurveTo(x + t * 0.7, y - t * 1.4, x + t * 1.6, y - t * 0.2, x, y + t * 0.9); c.closePath();
   },
   oval(c, x, y, rx, ry) { c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); c.fill(); },
-  outlined(c, txt, x, y, lw = 5) { c.lineWidth = lw; c.strokeStyle = 'rgba(20,7,15,.85)'; c.lineJoin = 'round'; c.strokeText(txt, x, y); c.fillText(txt, x, y); },
+  outlined(c, txt, x, y, lw = 5) { c.lineWidth = lw; c.strokeStyle = 'rgba(8,14,30,.85)'; c.lineJoin = 'round'; c.strokeText(txt, x, y); c.fillText(txt, x, y); },
   norm: s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim(),
 };
 const cleanName = n => typeof n === 'string' ? n.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 14) : '';
@@ -422,21 +422,28 @@ function renderMenu() {
   }
 }
 function setSt(on, txt) { const s = $('#roomSt'); s.classList.toggle('on', on); s.querySelector('span').textContent = txt; }
+const CATS = [['acao', 'Ação'], ['esporte', 'Esporte'], ['tabuleiro', 'Tabuleiro e estratégia'], ['festa', 'Festa']];
 function buildCards() {
   const box = $('#cards'); box.textContent = '';
-  for (const g of games) {
-    const b = document.createElement('button');
-    b.className = 'gc'; b.dataset.g = g.id; b.style.setProperty('--c', g.color);
-    b.innerHTML = g.icon + '<span class="gt"></span><span class="gtag"></span><span class="gd"></span><span class="gs"></span><span class="lock" hidden></span>';
-    b.querySelector('.gt').textContent = g.name; b.querySelector('.gtag').textContent = g.tag; b.querySelector('.gd').textContent = g.desc;
-    b.onclick = () => {
-      audioInit();
-      if (b.getAttribute('aria-disabled') === 'true') { toast(role === 'solo' ? 'Esse precisa de 2 jogadores. Crie uma sala!' : 'Espera o player 2 entrar na sala'); return; }
-      SFX.click();
-      if (role === 'guest') toast('Abrindo ' + g.name + '…');
-      startGame(g.id);
-    };
-    box.append(b);
+  for (const [cid, cname] of CATS) {
+    const list = games.filter(g => (g.cat || 'acao') === cid); if (!list.length) continue;
+    const h = document.createElement('h2'); h.className = 'cat'; h.textContent = cname;
+    const grid = document.createElement('div'); grid.className = 'grid';
+    box.append(h, grid);
+    for (const g of list) {
+      const b = document.createElement('button');
+      b.className = 'gc'; b.dataset.g = g.id; b.style.setProperty('--c', g.color);
+      b.innerHTML = g.icon + '<span class="gt"></span><span class="gtag"></span><span class="gd"></span><span class="gs"></span><span class="lock" hidden></span>' + (g.isNew ? '<span class="new">Novo</span>' : '');
+      b.querySelector('.gt').textContent = g.name; b.querySelector('.gtag').textContent = g.tag; b.querySelector('.gd').textContent = g.desc;
+      b.onclick = () => {
+        audioInit();
+        if (b.getAttribute('aria-disabled') === 'true') { toast(role === 'solo' ? 'Esse precisa de 2 jogadores. Crie uma sala!' : 'Espera o player 2 entrar na sala'); return; }
+        SFX.click();
+        if (role === 'guest') toast('Abrindo ' + g.name + '…');
+        startGame(g.id);
+      };
+      grid.append(b);
+    }
   }
 }
 function resetHub() {
@@ -490,13 +497,13 @@ const STARS = Array.from({ length: 140 }, () => ({ x: Math.random(), y: Math.ran
 function drawAmbient() {
   const c = ctx, vw = innerWidth, vh = innerHeight;
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
-  c.fillStyle = '#1f0a1a'; c.fillRect(0, 0, vw, vh);
-  for (const s of STARS) { c.globalAlpha = 0.25 + 0.6 * Math.abs(Math.sin(AT * s.sp + s.ph)); c.fillStyle = '#fff6e0'; c.fillRect(s.x * vw, s.y * vh, s.s, s.s); }
+  const g = c.createRadialGradient(vw * 0.5, -vh * 0.2, 0, vw * 0.5, -vh * 0.2, Math.max(vw, vh) * 1.1); g.addColorStop(0, '#12408a'); g.addColorStop(0.55, '#0a2150'); g.addColorStop(1, '#061430'); c.fillStyle = g; c.fillRect(0, 0, vw, vh);
+  for (const s of STARS) { c.globalAlpha = 0.25 + 0.6 * Math.abs(Math.sin(AT * s.sp + s.ph)); c.fillStyle = '#dbeaff'; c.fillRect(s.x * vw, s.y * vh, s.s, s.s); }
   c.globalAlpha = 1;
 }
 function render() {
   const c = ctx;
-  c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#14070f'; c.fillRect(0, 0, cv.width, cv.height);
+  c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#061430'; c.fillRect(0, 0, cv.width, cv.height);
   if (!game) { drawAmbient(); return; }
   const s = dpr * sc;
   c.setTransform(s, 0, 0, s, dpr * ox, dpr * oy);
@@ -594,5 +601,60 @@ function boot() {
   updMute(); resize();
   requestAnimationFrame(frame);
 }
-window.PG = { U, COLS, register(g) { games.push(g); }, boot };
+function FX() {
+  let parts = [], texts = [], banner = null, shake = 0;
+  return {
+    burst(x, y, col, n = 10, o = {}) {
+      for (let i = 0; i < n; i++) {
+        const a = o.a != null ? o.a + U.rnd(-(o.spread || 3.2), o.spread || 3.2) / 2 : U.rnd(0, Math.PI * 2), sp = U.rnd(o.min || 60, o.max || 260);
+        parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, t: 0, l: U.rnd(o.lmin || 0.4, o.lmax || 1), c: Array.isArray(col) ? U.pick(col) : col, s: U.rnd(o.smin || 3, o.smax || 7), g: o.g || 0, dr: o.drag || 0.92, sh: o.shape || 'c' });
+      }
+      if (parts.length > 700) parts.splice(0, parts.length - 700);
+    },
+    text(x, y, txt, col = '#fff', size = 22) { texts.push({ x, y, txt, col, size, t: 0, l: 1.1 }); },
+    banner(t, s = '', l = 2) { banner = { t, s, a: 0, l }; },
+    shake(v) { shake = Math.max(shake, v); },
+    update(dt) {
+      for (const p of parts) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= p.dr; p.vy = p.vy * p.dr + p.g * dt; }
+      parts = parts.filter(p => p.t < p.l);
+      for (const t of texts) { t.t += dt; t.y -= 40 * dt; }
+      texts = texts.filter(t => t.t < t.l);
+      if (banner) { banner.a += dt; if (banner.a > banner.l) banner = null; }
+      shake = Math.max(0, shake - dt * 40);
+    },
+    shakeIt(c) { if (shake) c.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake); },
+    draw(c) {
+      for (const p of parts) {
+        c.globalAlpha = Math.max(0, 1 - p.t / p.l); c.fillStyle = p.c;
+        if (p.sh === 's') c.fillRect(p.x - p.s / 2, p.y - p.s / 2, p.s, p.s); else { c.beginPath(); c.arc(p.x, p.y, p.s / 2, 0, 7); c.fill(); }
+      }
+      c.globalAlpha = 1; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+      for (const t of texts) { c.globalAlpha = Math.max(0, 1 - t.t / t.l); c.font = U.F(700, t.size); c.fillStyle = t.col; U.outlined(c, t.txt, t.x, t.y); }
+      c.globalAlpha = 1;
+    },
+    drawBanner(c, w, h, y) {
+      if (!banner) return; y = y == null ? h * 0.42 : y;
+      const a = Math.max(0, Math.min(1, banner.a * 5, (banner.l - banner.a) * 3));
+      c.globalAlpha = a; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = U.F(700, 66); c.fillStyle = '#fff'; U.outlined(c, banner.t, w / 2, y, 8);
+      if (banner.s) { c.font = U.F(600, 26); c.fillStyle = '#ffc94a'; U.outlined(c, banner.s, w / 2, y + 44, 6); }
+      c.globalAlpha = 1;
+    },
+  };
+}
+/* botões de toque que ficam "segurados" (só aparecem em celular/tablet) */
+function pad(defs) {
+  const hold = {}, box = document.createElement('div'); box.className = 'pad';
+  for (const d of defs) {
+    const b = document.createElement('button'); b.textContent = d.label; b.setAttribute('aria-label', d.aria || d.label);
+    Object.assign(b.style, d.style || {});
+    if (d.big) { b.style.width = b.style.height = '104px'; }
+    const on = e => { e.preventDefault(); hold[d.id] = true; b.classList.add('on'); try { b.setPointerCapture(e.pointerId); } catch (x) {} if (d.tap) d.tap(); };
+    const off = () => { hold[d.id] = false; b.classList.remove('on'); };
+    b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off);
+    box.append(b);
+  }
+  groot.append(box);
+  return hold;
+}
+window.PG = { U, COLS, FX, pad, register(g) { games.push(g); }, boot };
 })();

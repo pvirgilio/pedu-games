@@ -7,7 +7,7 @@ const DIRS = { u: [0, -1], d: [0, 1], l: [-1, 0], r: [1, 0] };
 const OPP = { u: 'd', d: 'u', l: 'r', r: 'l' };
 
 PG.register({
-  id: 'cobrinhas', name: 'Cobrinhas', tag: 'Disputa · arcade', color: '#9be15d', solo: true, landscape: true,
+  id: 'cobrinhas', cat: 'acao', name: 'Cobrinhas', tag: 'Disputa · arcade', color: '#9be15d', solo: true, landscape: true,
   desc: 'Duas cobrinhas, um campo só. Coma as frutas, cresça e faça a outra bater primeiro.',
   icon: '<svg viewBox="0 0 64 64"><path d="M10 48h18V30h18V16" fill="none" stroke="#1b0a16" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 48h18V30h18V16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="44" cy="15" r="1.8" fill="#1b0a16"/><circle cx="50" cy="44" r="8" fill="#ff5a4e" stroke="#1b0a16" stroke-width="3"/><path d="M50 36q3-4 6-3" stroke="#1b0a16" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
   create(api) {

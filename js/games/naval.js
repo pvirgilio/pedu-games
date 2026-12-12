@@ -5,7 +5,7 @@ const { rnd, clamp, F, rr, oval, outlined, shuffle } = PG.U;
 const W = 1200, H = 700, N = 8, CS = 56, GY = 165, GX = [90, 662], FLEET = [4, 3, 3, 2, 2];
 
 PG.register({
-  id: 'naval', name: 'Batalha Naval', tag: 'Estratégia · por turnos', color: '#6aa8ff', solo: true, landscape: true,
+  id: 'naval', cat: 'tabuleiro', name: 'Batalha Naval', tag: 'Estratégia · por turnos', color: '#6aa8ff', solo: true, landscape: true,
   desc: 'Esconda sua frota e caçe a do outro no mar. Acertou, atira de novo.',
   icon: '<svg viewBox="0 0 64 64"><path d="M8 40h48l-7 10H15z" fill="#fff" stroke="#1b0a16" stroke-width="3" stroke-linejoin="round"/><rect x="22" y="30" width="18" height="10" fill="#fff" stroke="#1b0a16" stroke-width="3"/><path d="M30 30V16M30 18l9 4-9 4" stroke="#1b0a16" stroke-width="3" fill="#ff5a4e" stroke-linejoin="round"/><path d="M6 56q6-4 13 0t13 0 13 0 13 0" stroke="#1b0a16" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
   create(api) {

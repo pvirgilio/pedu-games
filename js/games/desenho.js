@@ -22,7 +22,7 @@ function lev(a, b) {
 }
 
 PG.register({
-  id: 'desenho', name: 'Desenha Aí', tag: 'Festa · criatividade', color: '#ffc94a', landscape: true,
+  id: 'desenho', cat: 'festa', name: 'Desenha Aí', tag: 'Festa · criatividade', color: '#ffc94a', landscape: true,
   desc: 'Um desenha, o outro chuta a palavra. Quanto mais rápido acertar, mais ponto pros dois.',
   icon: '<svg viewBox="0 0 64 64"><rect x="8" y="10" width="48" height="40" rx="6" fill="#fff" stroke="#1b0a16" stroke-width="3"/><path d="M15 38c6-14 12 6 18-6s10-4 14 2" fill="none" stroke="#ff5a4e" stroke-width="4" stroke-linecap="round"/><path d="M40 54l14-22 5 3-14 22-6 2z" fill="#ffc94a" stroke="#1b0a16" stroke-width="3" stroke-linejoin="round"/></svg>',
   create(api) {

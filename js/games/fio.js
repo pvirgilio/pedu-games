@@ -17,7 +17,7 @@ const PUN = ['+1 coração', 'Fio de ouro!', 'Câmera lenta!', 'Abraço +50%'];
 const STARS = Array.from({ length: 110 }, () => ({ x: rnd(0, W), y: rnd(0, H * 0.8), s: Math.random() < 0.15 ? 3 : 2, sp: rnd(0.5, 2), ph: rnd(0, 6) }));
 
 PG.register({
-  id: 'fio', name: 'Fio do Amor', tag: 'Cooperativo · ação', color: '#ff6b81', solo: true, coop: true, landscape: true,
+  id: 'fio', cat: 'acao', name: 'Fio do Amor', tag: 'Cooperativo · ação', color: '#ff6b81', solo: true, coop: true, landscape: true,
   desc: 'Ligados por um fio, vocês passam ele pelos monstrinhos e sobrevivem às ondas juntos.',
   icon: '<svg viewBox="0 0 64 64"><path d="M14 40 Q32 58 50 40" fill="none" stroke="#1b0a16" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="36" r="10" fill="#fff"/><circle cx="50" cy="36" r="10" fill="#ffc94a"/><circle cx="11" cy="34" r="2" fill="#1b0a16"/><circle cx="17" cy="34" r="2" fill="#1b0a16"/><circle cx="47" cy="34" r="2" fill="#1b0a16"/><circle cx="53" cy="34" r="2" fill="#1b0a16"/><path d="M32 22c-3-5-11-3-9 3 1 3 9 8 9 8s8-5 9-8c2-6-6-8-9-3z" fill="#1b0a16"/></svg>',
   create(api) {

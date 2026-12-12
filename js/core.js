@@ -573,10 +573,18 @@ function boot() {
   COLS.forEach(c => {
     const b = document.createElement('button'); b.style.background = c; b.setAttribute('aria-label', 'Cor ' + c);
     b.setAttribute('aria-pressed', String(c === prof.col));
-    b.onclick = () => { prof.col = c; store.set('col', c); for (const x of sw.children) x.setAttribute('aria-pressed', String(x === b)); };
+    b.onclick = () => { prof.col = c; store.set('col', c); for (const x of sw.children) x.setAttribute('aria-pressed', String(x === b)); $('#avatar').style.setProperty('--av', c); };
     sw.append(b);
   });
   $('#nm').value = prof.name;
+  $('#avatar').style.setProperty('--av', prof.col);
+  $('#nGames').textContent = games.length;
+  const hg = $('#homeGames'); hg.style.setProperty('--cols', Math.ceil(games.length / 2));
+  games.forEach((g, i) => {
+    const t = document.createElement('div'); t.className = 'ti'; t.dataset.n = g.name; t.title = g.name;
+    t.style.setProperty('--c', g.color); t.style.setProperty('--d', (-i * 0.37).toFixed(2) + 's'); t.style.setProperty('--r', ((i % 3) - 1) * 2 + 'deg');
+    t.innerHTML = g.icon; hg.append(t);
+  });
   if (/^#[A-Za-z0-9]{4}$/.test(location.hash)) $('#code').value = location.hash.slice(1).toUpperCase();
   $('#nm').addEventListener('keydown', e => { if (e.key === 'Enter') goHost(); });
   $('#code').addEventListener('keydown', e => { if (e.key === 'Enter') goJoin(); });

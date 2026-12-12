@@ -846,7 +846,8 @@ $('#bAgain').onclick = () => {
   else startGame();
 };
 $('#bCopy').onclick = () => {
-  const txt = 'Bora jogar Fio do Amor comigo? Entra na sala com o código ' + code;
+  let txt = 'Bora jogar Fio do Amor comigo? Entra na sala com o código ' + code;
+  if (/^https?:$/.test(location.protocol) && !window.claude) txt += ': ' + location.origin + location.pathname + '#' + code;
   try { navigator.clipboard.writeText(txt).then(() => toast('Convite copiado!'), () => toast('Código: ' + code)); } catch (e) { toast('Código: ' + code); }
 };
 let quitT = 0;

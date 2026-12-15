@@ -191,3 +191,16 @@ button.sm{min-height:44px;padding:8px 14px;font-size:15px}
 @media (prefers-reduced-motion:reduce){.duo *{animation:none!important}}
 
 .mlink{text-align:center;margin:14px 0 0}.mlink a{color:var(--mut);font-size:14px}
+
+/* Ultra Mega Power Blaster */
+.ub-pick{position:fixed;inset:0;display:grid;place-items:end center;padding:0 16px 6vh}
+.ub-card{width:min(760px,100%);background:rgba(12,32,70,.94);border:3px solid #5cc8ff;border-radius:24px;padding:16px 18px 18px}
+.ub-sub{text-align:center;color:#cfe0ff;margin:0 0 12px;font-weight:600}
+.ub-lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.ub-l{display:flex;flex-direction:column;gap:4px;text-align:left;background:#fffdf5;color:#26324a;border-radius:18px;padding:14px 16px;border:3px solid #26324a;box-shadow:0 5px 0 #26324a;width:100%}
+.ub-l:hover{background:#fff}.ub-l:active{transform:translateY(3px);box-shadow:0 2px 0 #26324a}
+.ub-l b{font-size:21px;line-height:1.15}.ub-l span{font-size:14px;font-weight:400;line-height:1.35}.ub-l i{font-style:normal;color:#c0392b;font-size:13px;font-weight:600}
+.ub-l:disabled{opacity:.55;cursor:default}
+.gc.big{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:24px;align-items:center;min-height:0;padding:22px 26px;background:linear-gradient(120deg,#5cc8ff,#9fe3ff 55%,#ffffff)}
+.gc.big svg{grid-row:1/span 5;width:120px;height:120px}
+.gc.big .gt{font-size:34px}.gc.big .gd{font-size:16px;max-width:46em}

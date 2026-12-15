@@ -437,7 +437,7 @@ function renderMenu() {
   }
 }
 function setSt(on, txt) { const s = $('#roomSt'); s.classList.toggle('on', on); s.querySelector('span').textContent = txt; }
-const CATS = [['acao', 'Ação'], ['esporte', 'Esporte'], ['tabuleiro', 'Tabuleiro e estratégia'], ['festa', 'Festa']];
+const CATS = [['destaque', 'Destaque'], ['acao', 'Ação'], ['esporte', 'Esporte'], ['tabuleiro', 'Tabuleiro e estratégia'], ['festa', 'Festa']];
 function buildCards() {
   const box = $('#cards'); box.textContent = '';
   for (const [cid, cname] of CATS) {
@@ -447,7 +447,7 @@ function buildCards() {
     box.append(h, grid);
     for (const g of list) {
       const b = document.createElement('button');
-      b.className = 'gc'; b.dataset.g = g.id; b.style.setProperty('--c', g.color);
+      b.className = 'gc' + (cid === 'destaque' ? ' big' : ''); b.dataset.g = g.id; b.style.setProperty('--c', g.color);
       b.innerHTML = g.icon + '<span class="gt"></span><span class="gtag"></span><span class="gd"></span><span class="gs"></span><span class="lock" hidden></span>' + (g.isNew ? '<span class="new">Novo</span>' : '');
       b.querySelector('.gt').textContent = g.name; b.querySelector('.gtag').textContent = g.tag; b.querySelector('.gd').textContent = g.desc;
       b.onclick = () => {
@@ -559,7 +559,7 @@ for (const t of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel']) {
 
 /* ---------- laço ---------- */
 let lastT = performance.now(), menuAcc = 0;
-function frame(t) {
+function tick(t) {
   let dt = (t - lastT) / 1000; lastT = t; dt = U.clamp(dt, 0, 0.05);
   AT += dt;
   if (role === 'host' && hub.paused && hub.resume > 0 && Net.partner && !document.hidden) {
@@ -580,8 +580,12 @@ function frame(t) {
     if (role === 'guest' && !gotState && Date.now() - joinT > 12000) $('#dcM').textContent = 'Ainda não achei a sala ' + code + '. Confere o código e se a sala foi criada.';
   }
   checkUI(); render();
-  requestAnimationFrame(frame);
 }
+let rafT = performance.now();
+function frame(t) { rafT = performance.now(); tick(t); requestAnimationFrame(frame); }
+/* rede de segurança: se o navegador parar de entregar quadros com a página visível
+   (algumas telas embutidas e celulares fazem isso), o jogo segue num temporizador */
+setInterval(() => { const n = performance.now(); if (!document.hidden && n - rafT > 250) tick(n); }, 33);
 
 /* ---------- inicialização ---------- */
 function boot() {
